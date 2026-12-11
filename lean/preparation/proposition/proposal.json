@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix any positive integer $L$ and any sequence of positive integers $D_1<\\cdots<D_L$. Write $[D_i]=\\{1,\\ldots,D_i\\}$.",
+      "id": "layer-profile",
+      "lean_fragment": "    ∀ (depth : ℕ) (width : Fin (depth + 1) → ℕ),\n      (∀ i, 0 < width i) →\n      (∀ i : Fin depth, width i.castSucc < width i.succ) →\n      let V := fun i : Fin (depth + 1) => Fin (width i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph with these layer sizes is specified by surjections $f_i:[D_{i+1}]\\to[D_i]$ for $1\\le i<L$, each sending a vertex to its parent. In the paper the first collection of fiber sizes is recorded in weakly increasing order as a partition, and the subsequent collections are recorded as compositions.",
+      "id": "surjective-parent-maps",
+      "lean_fragment": "      let V := fun i : Fin (depth + 1) => Fin (width i)\n      let Relabeling := (i : Fin (depth + 1)) → Equiv.Perm (V i)\n      let Graph :=\n        (i : Fin depth) → {f : V i.succ → V i.castSucc // Function.Surjective f}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count the underlying graph structures. Two families $(f_i)$ and $(g_i)$ represent the same structure if there are permutations $\\sigma_i$ of $[D_i]$ for all $1\\le i\\le L$ with $\\sigma_i\\circ f_i=g_i\\circ\\sigma_{i+1}$ for every $i<L$. This relabeling preserves the layers and the parent edges.",
+      "id": "layer-preserving-equivalence",
+      "lean_fragment": "      let Relabeling := (i : Fin (depth + 1)) → Equiv.Perm (V i)\n      let Graph :=\n        (i : Fin depth) → {f : V i.succ → V i.castSucc // Function.Surjective f}\n      let sameShape := fun (g h : Graph) =>\n        ∃ s : Relabeling, ∀ (i : Fin depth) (x : V i.succ),\n          s i.castSucc ((g i).val x) = (h i).val (s i.succ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For permutations $p$ and $q$ of the parent and child layers respectively, write $\\mathcal C(p)$ and $\\mathcal C(q)$ for their sets of cycles, including singleton cycles. Regard each cycle as its vertex set.",
+      "id": "permutation-cycles",
+      "lean_fragment": "      let orbit := fun (n : ℕ) (p : Equiv.Perm (Fin n)) (x : Fin n) =>\n        (Finset.univ : Finset (Fin n)).image (fun k => (p ^ k.val) x)\n      let leaders := fun (n : ℕ) (p : Equiv.Perm (Fin n)) =>\n        (Finset.univ : Finset (Fin n)).filter (fun x => ∀ y ∈ orbit n p x, x ≤ y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $S\\subseteq\\mathcal C(p)$ let $U_S=\\bigcup_{C\\in S}C$. Define\n$$\nB(p,q)=\\sum_{S\\subseteq\\mathcal C(p)}\n  (-1)^{|\\mathcal C(p)|-|S|}\n  \\prod_{C\\in\\mathcal C(q)} \\bigl|\\{y\\in U_S:p^{|C|}(y)=y\\}\\bigr|.\n$$",
+      "id": "fixed-surjection-factor",
+      "lean_fragment": "      let fixedSurjections := fun (a b : ℕ)\n          (p : Equiv.Perm (Fin a)) (q : Equiv.Perm (Fin b)) =>\n        ((leaders a p).powerset).sum (fun chosen =>\n          let allowed := chosen.biUnion (orbit a p)\n          (-1 : ℤ) ^ ((leaders a p).card - chosen.card) *\n            (leaders b q).prod (fun x =>\n              ((allowed.filter (fun y => (p ^ (orbit b q x).card) y = y)).card : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that\n$$\nN(D_1,\\ldots,D_L)\\prod_{i=1}^{L} D_i!\n=\\sum_{(\\sigma_1,\\ldots,\\sigma_L)\\in\\prod_{i=1}^{L}\\mathfrak S_{D_i}}\n  \\prod_{i=1}^{L-1} B(\\sigma_i,\\sigma_{i+1}).\n$$\nHere $\\mathfrak S_{D_i}$ is the symmetric group on $[D_i]$, and an empty product equals one.",
+      "id": "orbit-counting-equality",
+      "lean_fragment": "      (Nat.card (Quot sameShape) : ℤ) *\n          Finset.univ.prod (fun i : Fin (depth + 1) => (Nat.factorial (width i) : ℤ)) =\n        Finset.univ.sum (fun s : Relabeling =>\n          Finset.univ.prod (fun i : Fin depth =>\n            fixedSurjections (width i.castSucc) (width i.succ) (s i.castSucc) (s i.succ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $L=1$ there are no parent maps.",
+      "id": "one-layer-boundary",
+      "lean_fragment": "    ∀ (depth : ℕ) (width : Fin (depth + 1) → ℕ),\n      (∀ i, 0 < width i) →\n      (∀ i : Fin depth, width i.castSucc < width i.succ) →\n      let V := fun i : Fin (depth + 1) => Fin (width i)\n      let Relabeling := (i : Fin (depth + 1)) → Equiv.Perm (V i)\n      let Graph :=\n        (i : Fin depth) → {f : V i.succ → V i.castSucc // Function.Surjective f}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formula also counts every initial segment of a layer profile by applying it to that segment.",
+      "id": "prefix-counts",
+      "lean_fragment": "    ∀ (depth : ℕ) (width : Fin (depth + 1) → ℕ),\n      (∀ i, 0 < width i) →\n      (∀ i : Fin depth, width i.castSucc < width i.succ) →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d6be5aae96a0297a79e5950ba6492846c77f40a4",
+  "reading": {
+    "en": {
+      "contribution": "This formalization states an explicit finite counting identity for every admissible layer profile. Orbit counting reduces the enumeration to families of fixed maps, and inclusion–exclusion accounts for surjectivity.",
+      "credit": "Garreth Kemp and Sanjaye Ramgoolam posed the counting question in the second version of their preprint. The registered identity uses the classical orbit-counting lemma and the principle of inclusion–exclusion.",
+      "motivation": "Kemp and Ramgoolam ask for a systematic count of layered degeneracy graph shapes after accounting for the repeated descriptions caused by reordering vertices.",
+      "statement": "For every such layer profile, how many degeneracy graphs are there up to relabeling? Write $N(D_1,\\ldots,D_L)$ for this number. The following explicit counting formula is the Lean target for the question.\n\nFor permutations $p$ and $q$ of the parent and child layers respectively, write $\\mathcal C(p)$ and $\\mathcal C(q)$ for their sets of cycles, including singleton cycles. Regard each cycle as its vertex set. For $S\\subseteq\\mathcal C(p)$ let $U_S=\\bigcup_{C\\in S}C$. Define\n$$\nB(p,q)=\\sum_{S\\subseteq\\mathcal C(p)}\n  (-1)^{|\\mathcal C(p)|-|S|}\n  \\prod_{C\\in\\mathcal C(q)} \\bigl|\\{y\\in U_S:p^{|C|}(y)=y\\}\\bigr|.\n$$\nShow that\n$$\nN(D_1,\\ldots,D_L)\\prod_{i=1}^{L} D_i!\n=\\sum_{(\\sigma_1,\\ldots,\\sigma_L)\\in\\prod_{i=1}^{L}\\mathfrak S_{D_i}}\n  \\prod_{i=1}^{L-1} B(\\sigma_i,\\sigma_{i+1}).\n$$\nHere $\\mathfrak S_{D_i}$ is the symmetric group on $[D_i]$, and an empty product equals one. The formula also counts every initial segment of a layer profile by applying it to that segment.",
+      "title": "Counting layered degeneracy graphs up to relabeling"
+    },
+    "zh": {
+      "contribution": "本形式化对每个合法层宽序列给出显式有限计数等式。通过轨道计数归约到置换固定的满射族，再用容斥原理处理满射条件。",
+      "credit": "Garreth Kemp 与 Sanjaye Ramgoolam 在预印本第二版提出计数问题。登记的等式采用经典的轨道计数引理与容斥原理。",
+      "motivation": "论文的整数分拆和合成数据会因层内顶点重排而重复表示同一张简并图。原作者提出如何系统地对这些图去重计数。",
+      "statement": "对任意符合上述条件的层宽序列，按重标号去重后有多少张简并图？记这个数为 $N(D_1,\\ldots,D_L)$。Lean 目标采用下面的显式计数公式。\n\n设 $p$ 和 $q$ 分别为父层和子层的置换，$\\mathcal C(p)$ 和 $\\mathcal C(q)$ 分别为它们的循环集合，包含单点循环。把每个循环看作其顶点集。对 $S\\subseteq\\mathcal C(p)$，记 $U_S=\\bigcup_{C\\in S}C$，定义\n$$\nB(p,q)=\\sum_{S\\subseteq\\mathcal C(p)}\n  (-1)^{|\\mathcal C(p)|-|S|}\n  \\prod_{C\\in\\mathcal C(q)} \\bigl|\\{y\\in U_S:p^{|C|}(y)=y\\}\\bigr|.\n$$\n证明\n$$\nN(D_1,\\ldots,D_L)\\prod_{i=1}^{L} D_i!\n=\\sum_{(\\sigma_1,\\ldots,\\sigma_L)\\in\\prod_{i=1}^{L}\\mathfrak S_{D_i}}\n  \\prod_{i=1}^{L-1} B(\\sigma_i,\\sigma_{i+1}).\n$$\n这里 $\\mathfrak S_{D_i}$ 是 $[D_i]$ 上的对称群，空乘积等于一。把公式用于层宽序列的任一初始段，即得到该段的计数。",
+      "title": "分层简并图在重标号下的计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-212939-4F17-CountingLayeredDegeneracyGraphsUpToRelabeling",
+  "review_scope": {
+    "boundary_cases": "One layer has a unique empty family of parent maps and its count is one. Empty adjacent products are one, singleton permutation cycles are retained and every nonempty prefix can be substituted into the formula.",
+    "correspondence": {
+      "conclusion": "For every admissible profile, the number of shapes multiplied by the order of the relabeling group equals the sum over all layer permutation tuples of the products of adjacent fixed-surjection counts.",
+      "correspondence": "Ordering first-layer parents by their fiber sizes and then consecutively numbering daughter blocks recovers the paper encoding. Commuting all parent maps characterizes relabeling. The registered identity computes the corresponding orbit count.",
+      "definitions": "Positive blocks in section two correspond to fibers of adjacent surjections. Layerwise relabeling transports the parent maps, and the least vertex of each permutation cycle serves as its representative.",
+      "hypotheses": "The layer count is positive, all widths are positive natural numbers and consecutive widths strictly increase. Each graph has a total and surjective parent map for every adjacent pair.",
+      "reviewer": "site-review-Fe8lLCj4-xhgtUbkoB1avhbuBwiHrSkRXIwbtadQFmA",
+      "scope": "The paper defines the graph data and poses the enumeration problem. The registered formula supplies a concrete answer to that question for all profiles and their nonempty prefixes. Reordering generators and presenting an algebra by an ideal are separate questions.",
+      "source_statement": "The final paragraph of section seven, subsection one, asks to count degeneracy graphs at each layer with the redundancies in the partition and composition descriptions taken into account."
+    },
+    "dependencies": "The target imports Mathlib. The mathematical match uses the finite relabeling action, inclusion–exclusion over parent cycles and the orbit-counting lemma. The source preprint supplies the graph definitions and question.",
+    "domains": "The width vector has a finite positive number of entries. Vertices are indexed by a finite type of the given width. The parent and child permutations each act on their respective finite layers.",
+    "nonvacuity": "Successive positive integers give valid widths at every layer count. A surjection between adjacent layers exists by sending one child to each parent and assigning remaining children to an existing parent.",
+    "preparer": "site-publication-d6be5aae96a0297a79e5950ba6492846c77f40a4",
+    "reviewer": "site-review-Fe8lLCj4-xhgtUbkoB1avhbuBwiHrSkRXIwbtadQFmA",
+    "source_sha256": "1d7c0ebf0359300c58f79d430819585c5d26371d4a859765184caee1182b5907",
+    "target_digest": "4e6575cb4654c3ee6207b49b9258f719cd011857e362d1cb6b2b12750843bf16"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Garreth Kemp",
+      "Sanjaye Ramgoolam"
+    ],
+    "locator": "Section Seven, subsection One, final paragraph on page twenty-five.",
+    "path": "README.md",
+    "prior_credit": "Garreth Kemp and Sanjaye Ramgoolam posed the enumeration question. The explicit formula in the Lean target applies the classical orbit-counting lemma and inclusion–exclusion to their graph data.",
+    "revision": "d6be5aae96a0297a79e5950ba6492846c77f40a4",
+    "sha256": "1d7c0ebf0359300c58f79d430819585c5d26371d4a859765184caee1182b5907"
+  },
+  "source_digest": "1d7c0ebf0359300c58f79d430819585c5d26371d4a859765184caee1182b5907",
+  "sources": {
+    "README.md": {
+      "sha256": "1d7c0ebf0359300c58f79d430819585c5d26371d4a859765184caee1182b5907"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (depth : ℕ) (width : Fin (depth + 1) → ℕ),\n      (∀ i, 0 < width i) →\n      (∀ i : Fin depth, width i.castSucc < width i.succ) →\n      let V := fun i : Fin (depth + 1) => Fin (width i)\n      let Relabeling := (i : Fin (depth + 1)) → Equiv.Perm (V i)\n      let Graph :=\n        (i : Fin depth) → {f : V i.succ → V i.castSucc // Function.Surjective f}\n      let sameShape := fun (g h : Graph) =>\n        ∃ s : Relabeling, ∀ (i : Fin depth) (x : V i.succ),\n          s i.castSucc ((g i).val x) = (h i).val (s i.succ x)\n      let orbit := fun (n : ℕ) (p : Equiv.Perm (Fin n)) (x : Fin n) =>\n        (Finset.univ : Finset (Fin n)).image (fun k => (p ^ k.val) x)\n      let leaders := fun (n : ℕ) (p : Equiv.Perm (Fin n)) =>\n        (Finset.univ : Finset (Fin n)).filter (fun x => ∀ y ∈ orbit n p x, x ≤ y)\n      let fixedSurjections := fun (a b : ℕ)\n          (p : Equiv.Perm (Fin a)) (q : Equiv.Perm (Fin b)) =>\n        ((leaders a p).powerset).sum (fun chosen =>\n          let allowed := chosen.biUnion (orbit a p)\n          (-1 : ℤ) ^ ((leaders a p).card - chosen.card) *\n            (leaders b q).prod (fun x =>\n              ((allowed.filter (fun y => (p ^ (orbit b q x).card) y = y)).card : ℤ)))\n      (Nat.card (Quot sameShape) : ℤ) *\n          Finset.univ.prod (fun i : Fin (depth + 1) => (Nat.factorial (width i) : ℤ)) =\n        Finset.univ.sum (fun s : Relabeling =>\n          Finset.univ.prod (fun i : Fin depth =>\n            fixedSurjections (width i.castSucc) (width i.succ) (s i.castSucc) (s i.succ)))\n",
+    "state": "preparing",
+    "target_digest": "4e6575cb4654c3ee6207b49b9258f719cd011857e362d1cb6b2b12750843bf16"
+  },
+  "target_id": "proposition"
+}

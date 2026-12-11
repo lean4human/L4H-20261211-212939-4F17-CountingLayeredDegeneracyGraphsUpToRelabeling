@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero Lean depth represents one positive width. Its adjacent strict inequalities are vacuous, while width positivity still applies.",
+      "clause": "layer-profile",
+      "conclusion": "The universal equality applies to every admissible width vector, and the adjacent inequalities force the whole profile to be strictly increasing.",
+      "definitions": "Paper vertices numbered from one through the layer width are in bijection with the zero based finite type for that width.",
+      "dependencies": "This clause uses the natural numbers and bounded finite index types from Mathlib and the width definition in the paper.",
+      "hypotheses": "Every width is positive, and the successor layer is strictly larger at each adjacent pair, as in equation two point seven.",
+      "nonvacuity": "For any number of layers the profile whose widths are the successive positive integers satisfies both width conditions.",
+      "quantifiers": "The target ranges over every natural depth and every vector of natural widths on the depth plus one layer indices.",
+      "scope_and_credit": "Kemp and Ramgoolam specify the size profile in section two. The shift of layer and vertex indices is the formalization convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When there is no adjacent pair, there is one empty family of maps. For two layers there is a first partition and the list of later compositions is empty.",
+      "clause": "surjective-parent-maps",
+      "conclusion": "Every datum of consecutive blocks yields a surjective graph, and every such graph has a relabeling encoded by a partition followed by ordered compositions.",
+      "definitions": "The inverse image of a parent is its block of daughters. Ordering the first parents by block size and then numbering daughter blocks consecutively realizes the paper encoding.",
+      "dependencies": "This correspondence uses equations two point eight through two point sixteen and the Mathlib subtype of surjective functions.",
+      "hypotheses": "The source partitions the whole later layer into positive blocks, giving a total parent map with every earlier vertex in its range.",
+      "nonvacuity": "For positive adjacent widths with the child wider, send the first distinct children to all parents and any remaining children to one parent.",
+      "quantifiers": "A graph contains one map for each adjacent pair, defined on every vertex in the later layer.",
+      "scope_and_credit": "The authors give the partition and composition encoding. The target uses finite parent functions to present the underlying combinatorial data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single layer the commutation condition has an empty index type and the identity permutation witnesses equivalence.",
+      "clause": "layer-preserving-equivalence",
+      "conclusion": "The equality in Lean applies the parent permutation after the first map and the second map after the child permutation, matching the displayed composition order.",
+      "definitions": "A shape is the orbit of a surjective parent family under the product of the within-layer permutation groups.",
+      "dependencies": "The relation uses permutations from Mathlib and the quotient in the final equality. Its equivalence follows from the group action by relabeling.",
+      "hypotheses": "Both families have the same profile, and each relabeling is bijective on its own layer, preserving every parent association.",
+      "nonvacuity": "Identity permutations witness reflexivity for every graph. Inverse and composed families supply symmetry and transitivity.",
+      "quantifiers": "The relation existentially quantifies one permutation at each layer and requires all parent squares to commute at every child vertex.",
+      "scope_and_credit": "Section seven, subsection one asks to account for redundancies from node order and iterated wreath symmetries. The target keeps layer order fixed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton cycle contains its starting vertex and has that vertex as leader. Helpers also give an empty leader set on an empty type.",
+      "clause": "permutation-cycles",
+      "conclusion": "The leaders filter selects precisely the least vertex in each cycle, so summing or multiplying over leaders addresses each cycle once.",
+      "definitions": "Cycle powers begin at zero and run up to one below the layer width. Their image is the full cycle because the cycle length is at most that width.",
+      "dependencies": "The cycle encoding uses finite images, permutation powers and the inherited linear order of the finite vertex type.",
+      "hypotheses": "The parent and child permutations each act on one finite vertex layer, whose order makes the smallest vertex of any orbit unique.",
+      "nonvacuity": "For a positive width and the identity permutation, every vertex is a singleton leader.",
+      "quantifiers": "For each finite permutation the orbit function applies the first powers at every vertex, and the leader test ranges over the resulting orbit.",
+      "scope_and_credit": "Cycles encode fixed maps in the registered counting formula. The source attributes the original redundancy question to the paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty allowed union and a positive child width, the product contains a zero factor. Singleton cycles impose the first-power fixed-point test.",
+      "clause": "fixed-surjection-factor",
+      "conclusion": "For each representative the cardinality counts exactly those allowed fixed vertices. Inclusion–exclusion with the sign for omitted parent cycles enforces surjectivity.",
+      "definitions": "A subset of parent leaders specifies permitted parent cycles. The union contains exactly the available vertices from those cycles.",
+      "dependencies": "An equivariant image contains a whole parent cycle whenever it intersects that cycle. The finite powerset and cardinalities realize inclusion–exclusion on these cycles.",
+      "hypotheses": "Equivariance requires a child-cycle representative of length m to land at a vertex fixed by the mth power of the parent permutation.",
+      "nonvacuity": "For identity permutations the cycle lengths are one and the fixed choices reduce to the usual inclusion–exclusion for surjections between finite sets.",
+      "quantifiers": "The outer sum ranges over every subset of parent cycles. The product for a chosen subset ranges over every child cycle.",
+      "scope_and_credit": "This factor is the registered explicit evaluation of the fixed maps. The paper provides the parent-block model and poses the enumeration question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product over adjacent pairs is one for a single layer. In that case the sum has one unit term per permutation and equals the sole layer factorial.",
+      "clause": "orbit-counting-equality",
+      "conclusion": "Multiplying the adjacent fixed-surjection counts gives the fixed graph count. Summing these gives the orbit cardinality times the group order by Burnside’s lemma.",
+      "definitions": "The quotient cardinality counts shapes. Its multiplier is the product of the factorials of the widths, which is the order of the relabeling group.",
+      "dependencies": "The statement uses finite cardinalities and integer arithmetic to clear the group-order denominator. Its mathematical correspondence is the orbit-counting lemma for this finite action.",
+      "hypotheses": "At a fixed tuple of permutations, the condition on each parent map uses just its two adjacent permutations. These map choices are independent across pairs.",
+      "nonvacuity": "There is a graph at every admissible profile and every factorial in the denominator of the corresponding count is a positive integer.",
+      "quantifiers": "The equality is universal over positive increasing profiles and the outer sum ranges over every tuple of layer permutations.",
+      "scope_and_credit": "Kemp and Ramgoolam asked for the count. The registered statement supplies the product-and-sum formula and identifies the quantity on its left.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This is exactly the empty parent-map product case of the displayed identity, with the layer group still present.",
+      "clause": "one-layer-boundary",
+      "conclusion": "There is a single parent family and hence one shape. Each permutation fixes it, giving the same factorial on both sides.",
+      "definitions": "A graph at depth zero is a dependent function over the empty adjacent-pair index type.",
+      "dependencies": "The calculation uses empty finite products and the size of the symmetric group on the lone vertex layer.",
+      "hypotheses": "Strict increase places no condition at depth zero. The one width is still required to be positive.",
+      "nonvacuity": "Every positive width gives an instance of this boundary case, and the unique empty map family exists.",
+      "quantifiers": "The positive layer count includes one, represented by depth zero with a single quantified positive width.",
+      "scope_and_credit": "Section two starts with an arbitrary positive layer count and section five explicitly treats a single layer. The identity records the combinatorial boundary case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shortest prefix has one layer and its count is one. The longest prefix recovers the entire profile.",
+      "clause": "prefix-counts",
+      "conclusion": "Instantiating the universally quantified depth and widths counts precisely the shapes on the selected initial segment.",
+      "definitions": "A prefix graph has exactly the layers and adjacent parent maps through its chosen last layer.",
+      "dependencies": "The prefix case is obtained by universal instantiation of the single formula in the target.",
+      "hypotheses": "Positivity and all adjacent strict inequalities are inherited by a nonempty prefix of an admissible profile.",
+      "nonvacuity": "A nonempty prefix has positive widths and admits the same explicit construction of surjections for each retained pair.",
+      "quantifiers": "The universal range includes every nonempty initial segment of any admissible layer profile as a separate instance.",
+      "scope_and_credit": "This interpretation accounts for the wording about graphs at each layer in section seven, subsection one, under fixed layer order and widths.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fc3547b8f6a23d7c44fbbb50847e2fd9db4e198185d3066ca3df73444ad3bdd0",
+  "repository": "lean4human/L4H-20261211-212939-4F17-CountingLayeredDegeneracyGraphsUpToRelabeling",
+  "reviewer_operation": "site-review-Fe8lLCj4-xhgtUbkoB1avhbuBwiHrSkRXIwbtadQFmA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed preprint’s section two and section seven, subsection one, give the complete admissible profile, consecutive nonempty daughter blocks and the original question about enumeration after relabeling. The frozen text retains all profiles and the freedom to relabel each layer, defines precisely what the orbit count measures and adopts an explicit identity for the requested count. The audited clauses cover the domains, parent maps, equivalence classes, every term of the fixed-map and global counts, the single-layer boundary and all nonempty prefixes. The author attribution remains with Kemp and Ramgoolam for the question, and the counting formula is identified as the registered formalization.",
+  "source_digest": "1d7c0ebf0359300c58f79d430819585c5d26371d4a859765184caee1182b5907",
+  "target_id": "proposition"
+}
