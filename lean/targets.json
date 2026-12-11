@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-212939-4F17-CountingLayeredDegeneracyGraphsUpToRelabeling",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such layer profile, how many degeneracy graphs are there up to relabeling? Write $N(D_1,\\ldots,D_L)$ for this number. The following explicit counting formula is the Lean target for the question.\n\nFor permutations $p$ and $q$ of the parent and child layers respectively, write $\\mathcal C(p)$ and $\\mathcal C(q)$ for their sets of cycles, including singleton cycles. Regard each cycle as its vertex set. For $S\\subseteq\\mathcal C(p)$ let $U_S=\\bigcup_{C\\in S}C$. Define\n$$\nB(p,q)=\\sum_{S\\subseteq\\mathcal C(p)}\n  (-1)^{|\\mathcal C(p)|-|S|}\n  \\prod_{C\\in\\mathcal C(q)} \\bigl|\\{y\\in U_S:p^{|C|}(y)=y\\}\\bigr|.\n$$\nShow that\n$$\nN(D_1,\\ldots,D_L)\\prod_{i=1}^{L} D_i!\n=\\sum_{(\\sigma_1,\\ldots,\\sigma_L)\\in\\prod_{i=1}^{L}\\mathfrak S_{D_i}}\n  \\prod_{i=1}^{L-1} B(\\sigma_i,\\sigma_{i+1}).\n$$\nHere $\\mathfrak S_{D_i}$ is the symmetric group on $[D_i]$, and an empty product equals one. The formula also counts every initial segment of a layer profile by applying it to that segment.",
+          "title": "Counting layered degeneracy graphs up to relabeling",
+          "value": "Determines the number of distinct graph structures for every admissible layer profile and accounts for all repetitions introduced by relabeling vertices within layers."
+        },
+        "zh": {
+          "statement": "对任意符合上述条件的层宽序列，按重标号去重后有多少张简并图？记这个数为 $N(D_1,\\ldots,D_L)$。Lean 目标采用下面的显式计数公式。\n\n设 $p$ 和 $q$ 分别为父层和子层的置换，$\\mathcal C(p)$ 和 $\\mathcal C(q)$ 分别为它们的循环集合，包含单点循环。把每个循环看作其顶点集。对 $S\\subseteq\\mathcal C(p)$，记 $U_S=\\bigcup_{C\\in S}C$，定义\n$$\nB(p,q)=\\sum_{S\\subseteq\\mathcal C(p)}\n  (-1)^{|\\mathcal C(p)|-|S|}\n  \\prod_{C\\in\\mathcal C(q)} \\bigl|\\{y\\in U_S:p^{|C|}(y)=y\\}\\bigr|.\n$$\n证明\n$$\nN(D_1,\\ldots,D_L)\\prod_{i=1}^{L} D_i!\n=\\sum_{(\\sigma_1,\\ldots,\\sigma_L)\\in\\prod_{i=1}^{L}\\mathfrak S_{D_i}}\n  \\prod_{i=1}^{L-1} B(\\sigma_i,\\sigma_{i+1}).\n$$\n这里 $\\mathfrak S_{D_i}$ 是 $[D_i]$ 上的对称群，空乘积等于一。把公式用于层宽序列的任一初始段，即得到该段的计数。",
+          "title": "分层简并图在重标号下的计数",
+          "value": "给出每个合法层宽序列对应的简并图结构数，并扣除各层顶点重标号引起的全部重复。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Garreth Kemp",
+          "Sanjaye Ramgoolam"
+        ],
+        "locator": "Section Seven, subsection One, final paragraph on page twenty-five.",
+        "path": "README.md",
+        "prior_credit": "Garreth Kemp and Sanjaye Ramgoolam posed the enumeration question. The explicit formula in the Lean target applies the classical orbit-counting lemma and inclusion–exclusion to their graph data.",
+        "revision": "d6be5aae96a0297a79e5950ba6492846c77f40a4",
+        "sha256": "1d7c0ebf0359300c58f79d430819585c5d26371d4a859765184caee1182b5907"
+      },
+      "state": "preparing",
+      "target_digest": "4e6575cb4654c3ee6207b49b9258f719cd011857e362d1cb6b2b12750843bf16"
+    }
+  }
 }
