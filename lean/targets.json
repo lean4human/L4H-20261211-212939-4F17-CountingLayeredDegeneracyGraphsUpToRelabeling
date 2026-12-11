@@ -24,6 +24,30 @@
           "value": "给出每个合法层宽序列对应的简并图结构数，并扣除各层顶点重标号引起的全部重复。"
         }
       },
+      "review": {
+        "boundary_cases": "One layer has a unique empty family of parent maps and its count is one. Empty adjacent products are one, singleton permutation cycles are retained and every nonempty prefix can be substituted into the formula.",
+        "correspondence": {
+          "conclusion": "For every admissible profile, the number of shapes multiplied by the order of the relabeling group equals the sum over all layer permutation tuples of the products of adjacent fixed-surjection counts.",
+          "correspondence": "Ordering first-layer parents by their fiber sizes and then consecutively numbering daughter blocks recovers the paper encoding. Commuting all parent maps characterizes relabeling. The registered identity computes the corresponding orbit count.",
+          "definitions": "Positive blocks in section two correspond to fibers of adjacent surjections. Layerwise relabeling transports the parent maps, and the least vertex of each permutation cycle serves as its representative.",
+          "hypotheses": "The layer count is positive, all widths are positive natural numbers and consecutive widths strictly increase. Each graph has a total and surjective parent map for every adjacent pair.",
+          "reviewer": "site-review-Fe8lLCj4-xhgtUbkoB1avhbuBwiHrSkRXIwbtadQFmA",
+          "scope": "The paper defines the graph data and poses the enumeration problem. The registered formula supplies a concrete answer to that question for all profiles and their nonempty prefixes. Reordering generators and presenting an algebra by an ideal are separate questions.",
+          "source_statement": "The final paragraph of section seven, subsection one, asks to count degeneracy graphs at each layer with the redundancies in the partition and composition descriptions taken into account."
+        },
+        "dependencies": "The target imports Mathlib. The mathematical match uses the finite relabeling action, inclusion–exclusion over parent cycles and the orbit-counting lemma. The source preprint supplies the graph definitions and question.",
+        "domains": "The width vector has a finite positive number of entries. Vertices are indexed by a finite type of the given width. The parent and child permutations each act on their respective finite layers.",
+        "evidence": {
+          "audit_sha256": "ee8a8200969f518139b264801eb7af7f38b2593b3e17e2acc075e3a5ab148c54",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fc3547b8f6a23d7c44fbbb50847e2fd9db4e198185d3066ca3df73444ad3bdd0"
+        },
+        "nonvacuity": "Successive positive integers give valid widths at every layer count. A surjection between adjacent layers exists by sending one child to each parent and assigning remaining children to an existing parent.",
+        "preparer": "site-publication-d6be5aae96a0297a79e5950ba6492846c77f40a4",
+        "reviewer": "site-review-Fe8lLCj4-xhgtUbkoB1avhbuBwiHrSkRXIwbtadQFmA",
+        "source_sha256": "1d7c0ebf0359300c58f79d430819585c5d26371d4a859765184caee1182b5907",
+        "target_digest": "4e6575cb4654c3ee6207b49b9258f719cd011857e362d1cb6b2b12750843bf16"
+      },
       "source": {
         "authors": [
           "Garreth Kemp",
@@ -35,7 +59,7 @@
         "revision": "d6be5aae96a0297a79e5950ba6492846c77f40a4",
         "sha256": "1d7c0ebf0359300c58f79d430819585c5d26371d4a859765184caee1182b5907"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e6575cb4654c3ee6207b49b9258f719cd011857e362d1cb6b2b12750843bf16"
     }
   }
